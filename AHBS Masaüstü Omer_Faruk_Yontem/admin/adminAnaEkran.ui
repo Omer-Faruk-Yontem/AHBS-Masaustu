@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>767</width>
+    <height>407</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Admin paneli</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+        stop:0 #c8e6c9,   /* Daha belirgin, tatlı bir fıstık/nane yeşili (Üst) */
+        stop:1 #ffffff);  /* Aşağıya doğru tamamen temiz bir beyaza geçiş (Alt) */
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QGroupBox" name="groupBox_9">
+    <property name="geometry">
+     <rect>
+      <x>50</x>
+      <y>250</y>
+      <width>661</width>
+      <height>101</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Georgia</family>
+      <pointsize>11</pointsize>
+      <italic>true</italic>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Ferahlatıcı açık yeşil tonları */
+QGroupBox {
+    background-color: #eafaf1; 
+    border: 2px solid #27ae60; 
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* Başlık kısmını SİYAH yapıyoruz */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 10px;
+    color: black; /* &lt;--- SADECE BURASI DEĞİŞTİ */
+    font-weight: bold;
+}
+
+/* Kutular (LineEdit) bembeyaz kalsın ki okuması kolay olsun */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}</string>
+    </property>
+    <property name="title">
+     <string>İşlemler</string>
+    </property>
+    <widget class="QPushButton" name="oturum_butonu">
+     <property name="geometry">
+      <rect>
+       <x>450</x>
+       <y>40</y>
+       <width>181</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #B71C1C;
+    
+    /* Yazı Rengi */
+    color: white
+; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+</string>
+     </property>
+     <property name="text">
+      <string>Oturumu Kapat</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="doktor_butonu">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>40</y>
+       <width>181</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #16a085; /* Medikal Turkuaz */
+    color: white;
+    border-radius: 5px;
+    border: 1px solid #117864;
+    padding: 7px 18px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    background-color: #0e6655; /* Tıklanınca Koyu Orman Yeşili olur */
+    padding-top: 8px;
+    padding-left: 19px;
+}</string>
+     </property>
+     <property name="text">
+      <string>Doktor İşlemleri</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="hemsire_butonu">
+     <property name="geometry">
+      <rect>
+       <x>240</x>
+       <y>40</y>
+       <width>181</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #27ae60; /* Zümrüt Yeşili (Panel Çerçevesiyle Tam Uyumlu) */
+    color: white;
+    border-radius: 5px;
+    border: 1px solid #1e8449;
+    padding: 7px 18px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    background-color: #1e8449; /* Tıklanınca bir ton koyulaşır */
+    padding-top: 8px;
+    padding-left: 19px;
+}</string>
+     </property>
+     <property name="text">
+      <string>Hemşire İşlemleri</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_2">
+    <property name="geometry">
+     <rect>
+      <x>50</x>
+      <y>10</y>
+      <width>661</width>
+      <height>231</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Georgia</family>
+      <pointsize>11</pointsize>
+      <italic>true</italic>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Ferahlatıcı açık yeşil tonları */
+QGroupBox {
+    background-color: #eafaf1; 
+    border: 2px solid #27ae60; 
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* Başlık kısmını SİYAH yapıyoruz */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 10px;
+    color: black; /* &lt;--- SADECE BURASI DEĞİŞTİ */
+    font-weight: bold;
+}
+
+/* Kutular (LineEdit) bembeyaz kalsın ki okuması kolay olsun */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}</string>
+    </property>
+    <property name="title">
+     <string>Admin Bilgileri</string>
+    </property>
+    <widget class="QLabel" name="label_10">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>30</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Admin No :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_16">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>30</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Adı :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="no">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>150</x>
+       <y>30</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_17">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>80</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Soyadı :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_18">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>130</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Telefon Numarası :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="ad">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>436</x>
+       <y>30</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="soyad">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>436</x>
+       <y>80</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="telefon">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>436</x>
+       <y>130</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_19">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>180</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Eposta :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="eposta">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>436</x>
+       <y>180</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>767</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,1469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1660</width>
+    <height>1017</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Ana Ekran (AHBS)</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* --- ANA PENCERE ARKA PLANI --- */
+QMainWindow {
+    /* Çok daha soft, göz yormayan medikal bir geçiş */
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+        stop:0 #e0f2fe,   /* Çok Açık Gök Mavisi (Üst) */
+        stop:1 #ffffff);  /* Beyaz (Alt) */
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_2"/>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_2">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>20</y>
+      <width>651</width>
+      <height>191</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Georgia</family>
+      <pointsize>11</pointsize>
+      <italic>true</italic>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Daha koyu ve profesyonel bir mavi tonu */
+QGroupBox {
+    background-color: #ebf5fb; /* Arka plan çok hafif bir mavi kalsın */
+    border: 2px solid #2980b9; /* Kenarlık rengini bir tık koyulaştırdık */
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* Başlık kısmını da o koyu maviyle uyumlu yapalım */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 10px;
+    color: #2980b9; /* Başlık rengini kenarlıkla aynı yaptık */
+    font-weight: bold;
+}
+
+/* Kutular (LineEdit) bembeyaz kalsın ki okuması kolay olsun */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}</string>
+    </property>
+    <property name="title">
+     <string>Kişi Bilgileri</string>
+    </property>
+    <widget class="QLabel" name="label_10">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>30</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>T.C. Kimlik Numarası :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_11">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>130</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Soyadı :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_12">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>80</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Adı :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_adi">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>80</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_soyadi">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>130</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_16">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>30</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Resmi Doğum Tarihi :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_tc">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>30</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_17">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>80</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Yaşı :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_18">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>130</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cinsiyeti :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_dogum_tarihi">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>30</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_yasi">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>80</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_cinsiyet">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>130</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_3">
+    <property name="geometry">
+     <rect>
+      <x>710</x>
+      <y>40</y>
+      <width>281</width>
+      <height>171</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Georgia</family>
+      <pointsize>11</pointsize>
+      <italic>true</italic>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Daha koyu ve profesyonel bir mavi tonu */
+QGroupBox {
+    background-color: #ebf5fb; /* Arka plan çok hafif bir mavi kalsın */
+    border: 2px solid #2980b9; /* Kenarlık rengini bir tık koyulaştırdık */
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* Başlık kısmını da o koyu maviyle uyumlu yapalım */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 10px;
+    color: #2980b9; /* Başlık rengini kenarlıkla aynı yaptık */
+    font-weight: bold;
+}
+/* Kutular (LineEdit) bembeyaz kalsın ki okuması kolay olsun */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}</string>
+    </property>
+    <property name="title">
+     <string>Aile Hekimi</string>
+    </property>
+    <widget class="QLineEdit" name="hekimAdi_lineEdit">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>50</y>
+       <width>241</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_4">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>230</y>
+      <width>1581</width>
+      <height>711</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Georgia</family>
+      <pointsize>12</pointsize>
+      <italic>true</italic>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Daha koyu ve profesyonel bir mavi tonu */
+QGroupBox {
+    background-color: #ebf5fb; /* Arka plan çok hafif bir mavi kalsın */
+    border: 2px solid #2980b9; /* Kenarlık rengini bir tık koyulaştırdık */
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* Başlık kısmını da o koyu maviyle uyumlu yapalım */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 10px;
+    color: #2980b9; /* Başlık rengini kenarlıkla aynı yaptık */
+    font-weight: bold;
+}
+/* Kutular (LineEdit) bembeyaz kalsın ki okuması kolay olsun */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}</string>
+    </property>
+    <property name="title">
+     <string>Kişi Listesi</string>
+    </property>
+    <widget class="QLabel" name="label_13">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>30</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Kişi Ara :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="arama_line">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>160</x>
+       <y>30</y>
+       <width>311</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="ara_buton">
+     <property name="geometry">
+      <rect>
+       <x>770</x>
+       <y>30</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Ara</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="kisi_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Kişi Listesi</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="erkek_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>190</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Erkek Listesi</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="cocuk_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>670</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Çocuk Listesi</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="bebek_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>510</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Bebek Listesi</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="gebe_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>990</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Gebe Listesi</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="lohusa_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>830</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+</string>
+     </property>
+     <property name="text">
+      <string>Lohusa Listesi</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="altmisBesUstu_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>1150</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+</string>
+     </property>
+     <property name="text">
+      <string>65 Yaş ve Üstü Kişiler</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="kriter_cb">
+     <property name="geometry">
+      <rect>
+       <x>500</x>
+       <y>30</y>
+       <width>241</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">/* Kutunun kendi dış görünüşü */
+QComboBox {
+    background-color: white;
+    border: 1px solid #4a90e2; /* Hastane mavisi çerçeve */
+    border-radius: 5px; /* Köşeleri yuvarlatır */
+    padding: 5px 10px;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* Üzerine fareyle gelindiğinde çerçeve rengi koyulaşsın */
+QComboBox:hover {
+    border: 2px solid #0055ff;
+}
+
+/* Sağdaki ok butonunun olduğu kısım */
+QComboBox::drop-down {
+    border-left: 1px solid #4a90e2; /* Yazı ile ok arasına çizgi çeker */
+    width: 30px;
+}
+
+/* Açılan o uzun menünün (listenin) görünümü */
+QComboBox QAbstractItemView {
+    border: 1px solid #4a90e2;
+    selection-background-color: #4a90e2; /* Seçili hastalığın arka planı mavi olur */
+    selection-color: white; /* Seçili hastalığın yazısı beyaz olur */
+    background-color: white;
+}</string>
+     </property>
+     <item>
+      <property name="text">
+       <string>Tüm Hastalar</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Sadece Benim Hastalarım</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QPushButton" name="etf_kisi_karti_butonu">
+     <property name="geometry">
+      <rect>
+       <x>220</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>ETF Kartı</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="kisi_karti_butonu">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Kişi Kartı</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="yeni_kisi_butonu">
+     <property name="geometry">
+      <rect>
+       <x>1180</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Yeni Kişi</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="temizle_buton">
+     <property name="geometry">
+      <rect>
+       <x>950</x>
+       <y>30</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Temizle</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="kadin_listele_butonu">
+     <property name="geometry">
+      <rect>
+       <x>350</x>
+       <y>100</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #f0f8ff; /* Seçili değilken açık mavi/beyazımsı */
+    color: #3498db;           /* Yazı senin seçtiğin mavi */
+    border: 1px solid #3498db;
+    border-bottom: none;       /* Tabloyla birleşsin diye alt kenarlığı sildik */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+/* BUTON SEÇİLİ (BASILI) İKEN */
+QPushButton:checked {
+    background-color: #3498db; /* Seçilince senin o canlı mavine döner */
+    color: white;              /* Yazı beyaz olur */
+}
+
+QPushButton:hover {
+    background-color: #ebf5fb; /* Fare üzerindeyken hafif parlar */
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>15-49 Kadın Listesi</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QTableWidget" name="table">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>140</y>
+       <width>1521</width>
+       <height>491</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QTableWidget {
+    alternate-background-color: #f1f5f9; /* Satırlar arası hafif renk farkı */
+}</string>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="kadin_izlem_butonu">
+     <property name="geometry">
+      <rect>
+       <x>790</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>15-49 Kadın İzlem</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="muayene_ac_butonu">
+     <property name="geometry">
+      <rect>
+       <x>600</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Muayene Aç</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="asi_karti_butonu">
+     <property name="geometry">
+      <rect>
+       <x>410</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Aşı Kartı</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="oturum_butonu">
+     <property name="geometry">
+      <rect>
+       <x>1370</x>
+       <y>650</y>
+       <width>181</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #B71C1C;
+    
+    /* Yazı Rengi */
+    color: white
+; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+</string>
+     </property>
+     <property name="text">
+      <string>Oturumu Kapat</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="gebe_izlem_butonu">
+     <property name="geometry">
+      <rect>
+       <x>790</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Gebe İzlem</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="lohusa_izlem_butonu">
+     <property name="geometry">
+      <rect>
+       <x>790</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Lohusa İzlem</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="cocuk_izlem_butonu">
+     <property name="geometry">
+      <rect>
+       <x>790</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Çocuk İzlem</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="bebek_izlem_butonu">
+     <property name="geometry">
+      <rect>
+       <x>790</x>
+       <y>650</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Görseldeki Saks Mavisi Tonu (#2b3fd4 veya #1e3ccb arası) */
+    background-color: #3498db;
+    
+    /* Yazı Rengi */
+    color: white; 
+    
+    /* Köşe Yumuşatma: Modern bir hava için 5px */
+    border-radius: 5px; 
+    
+    /* Daha derin durması için ince kenarlık */
+    border: 1px solid #1a27a0;
+    
+    /* Butonun içindeki yazı rahatça sığsın */
+    padding: 7px 18px;
+    
+    font-family: &quot;Segoe UI&quot;;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+QPushButton:pressed {
+    /* Tıklanınca arka plan rengini bir tık daha koyulaştıralım */
+    background-color: #1a5276; 
+    
+    /* Hafif bir basılma efekti için iç boşlukları oynayabiliriz */
+    padding-top: 6px;
+    padding-left: 16px;
+}
+
+</string>
+     </property>
+     <property name="text">
+      <string>Bebek İzlem</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1660</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

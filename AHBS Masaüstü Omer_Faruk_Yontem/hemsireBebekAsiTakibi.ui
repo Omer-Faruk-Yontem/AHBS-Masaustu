@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1414</width>
+    <height>945</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>15-49 Kadin İzlem</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* --- ANA PENCERE ARKA PLANI --- */
+QMainWindow {
+    /* Çok daha soft, göz yormayan medikal bir geçiş */
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+        stop:0 #e0f2fe,   /* Çok Açık Gök Mavisi (Üst) */
+        stop:1 #ffffff);  /* Beyaz (Alt) */
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QGroupBox" name="groupBox_2">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>10</y>
+      <width>651</width>
+      <height>251</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Georgia</family>
+      <pointsize>11</pointsize>
+      <italic>true</italic>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Daha koyu ve profesyonel bir mavi tonu */
+QGroupBox {
+    background-color: #ebf5fb; /* Arka plan çok hafif bir mavi kalsın */
+    border: 2px solid #2980b9; /* Kenarlık rengini bir tık koyulaştırdık */
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* Başlık kısmını da o koyu maviyle uyumlu yapalım */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 10px;
+    color: #2980b9; /* Başlık rengini kenarlıkla aynı yaptık */
+    font-weight: bold;
+}
+
+/* Kutular (LineEdit) bembeyaz kalsın ki okuması kolay olsun */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}</string>
+    </property>
+    <property name="title">
+     <string>Kişi Bilgileri</string>
+    </property>
+    <widget class="QLabel" name="label_10">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>30</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>T.C. Kimlik Numarası :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_11">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>130</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Soyadı :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_12">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>80</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Adı :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_adi">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>80</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_soyadi">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>130</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_16">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>30</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Resmi Doğum Tarihi :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_tc">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>30</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_17">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>80</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cinsiyet :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_18">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>130</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Kan Grubu :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_dogum_tarihi">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>30</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_cinsiyet">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>80</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_kan">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>130</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_13">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>180</y>
+       <width>130</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Medeni Hal :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_medeni_hal">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>180</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_19">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>180</y>
+       <width>127</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Telefon Numarası :</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="kisi_tel">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>180</y>
+       <width>147</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_4">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>280</y>
+      <width>1341</width>
+      <height>611</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Georgia</family>
+      <pointsize>11</pointsize>
+      <italic>true</italic>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Daha koyu ve profesyonel bir mavi tonu */
+QGroupBox {
+    background-color: #ebf5fb; /* Arka plan çok hafif bir mavi kalsın */
+    border: 2px solid #2980b9; /* Kenarlık rengini bir tık koyulaştırdık */
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+/* Başlık kısmını da o koyu maviyle uyumlu yapalım */
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 10px;
+    color: #2980b9; /* Başlık rengini kenarlıkla aynı yaptık */
+    font-weight: bold;
+}
+
+/* Kutular (LineEdit) bembeyaz kalsın ki okuması kolay olsun */
+QLineEdit {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+}</string>
+    </property>
+    <property name="title">
+     <string>Bebek/Çocuk Aşı Takibi</string>
+    </property>
+    <widget class="QTableWidget" name="takip_tablosu">
+     <property name="geometry">
+      <rect>
+       <x>50</x>
+       <y>90</y>
+       <width>1231</width>
+       <height>431</height>
+      </rect>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <attribute name="horizontalHeaderCascadingSectionResizes">
+      <bool>false</bool>
+     </attribute>
+     <row>
+      <property name="text">
+       <string>Hepatit B </string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>Verem </string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>KPA</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>DaBT-IPA-Hib</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>OPA</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>Suçiceği</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>KKK</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>Hepatit A</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>DaBT-IPA</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>Td</string>
+      </property>
+     </row>
+     <column>
+      <property name="text">
+       <string>1.Ay (Doğumda)</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>2.Ay</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>4.Ay</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>6.Ay</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>12.Ay</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>18.Ay</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>24.Ay</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>48.Ay</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>13.Yaş</string>
+      </property>
+     </column>
+     <item row="0" column="0">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="0" column="3">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="1" column="1">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="2" column="1">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="2" column="2">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="2" column="4">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="3" column="1">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="3" column="2">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="3" column="3">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="3" column="5">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="4" column="3">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="4" column="5">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="5" column="4">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="6" column="4">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="6" column="7">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="7" column="5">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="7" column="6">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="8" column="7">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+     <item row="9" column="8">
+      <property name="text">
+       <string>-</string>
+      </property>
+     </item>
+    </widget>
+    <zorder>takip_tablosu</zorder>
+    <zorder>takip_tablosu</zorder>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1414</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
